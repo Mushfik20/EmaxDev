@@ -19,5 +19,5 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["components", "lib", "src", "vite.config.ts"]
+  "include": ["components", "lib", "src", "vite.config.ts", "vite.sparkles.config.ts"]
 }

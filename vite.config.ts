@@ -1,32 +1,15 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import path from "node:path";
 
+/**
+ * Main website build.
+ * The HTML entry point (index.html) is bundled into the static `dist` folder,
+ * while everything in `public/` (images, favicon, downloads, Sparkles bundle)
+ * is copied to `dist/` unchanged.
+ */
 export default defineConfig({
-  plugins: [react()],
-  define: {
-    "process.env.NODE_ENV": JSON.stringify("production"),
-  },
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "."),
-    },
-  },
+  publicDir: "public",
   build: {
-    outDir: "assets/sparkles",
-    emptyOutDir: false,
-    target: "es2019",
-    minify: "esbuild",
-    lib: {
-      entry: path.resolve(__dirname, "src/sparkles-entry.tsx"),
-      name: "EmaxSparkles",
-      formats: ["iife"],
-      fileName: () => "sparkles.js",
-    },
-    rollupOptions: {
-      output: {
-        inlineDynamicImports: true,
-      },
-    },
+    outDir: "dist",
+    emptyOutDir: true,
   },
 });

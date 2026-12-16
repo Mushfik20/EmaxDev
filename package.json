@@ -4,8 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build:sparkles": "vite build",
-    "dev:sparkles": "vite build --watch"
+    "build:sparkles": "vite build --config vite.sparkles.config.ts",
+    "build": "npm run build:sparkles && vite build",
+    "dev": "vite",
+    "dev:sparkles": "vite build --config vite.sparkles.config.ts --watch",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@tsparticles/engine": "^3.9.1",
